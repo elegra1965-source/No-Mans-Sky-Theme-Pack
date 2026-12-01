@@ -74,11 +74,11 @@ h1{font-size:clamp(20px,5vw,30px);font-weight:800;letter-spacing:-.01em;color:#f
 <script>
 document.getElementById('path').textContent = location.pathname || '/';
 (function(){
-  var art = ["🛸","🖼️","⚡","🔤","📖","📲"];
+  var art = ['compass','wallpaper','charging','font','notebook','install'];
   var grid = document.getElementById('grid');
   for(var i=0;i<7;i++){
     var c = document.createElement('div');
-    if(i<6){ c.className='card'; c.textContent = art[i]; }
+    if(i<6){ c.className='card'; var im=document.createElement('img'); im.src='assets/crystal/ci-'+art[i]+'.webp'; im.alt=''; im.style.cssText='width:56px;height:56px;object-fit:contain;filter:saturate(.8) brightness(.88)'; c.appendChild(im); }
     else { c.className='card missing'; c.textContent='404'; }
     grid.appendChild(c);
   }

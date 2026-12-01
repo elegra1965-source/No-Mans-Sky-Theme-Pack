@@ -144,7 +144,7 @@
     batEls.forEach(function (r) {
       all(r, '.v-bp').forEach(function (e) { e.textContent = bat.demo ? '--' : pc + '%'; });
       all(r, '.v-bb').forEach(function (e) { e.style.width = (bat.demo ? 76 : pc) + '%'; });
-      all(r, '.v-chg').forEach(function (e) { e.textContent = bat.demo ? T('NOT READABLE HERE') : (bat.charging ? '⚡ ' + T('CHARGING') : T('ON BATTERY')); });
+      all(r, '.v-chg').forEach(function (e) { e.textContent = bat.demo ? T('NOT READABLE HERE') : (bat.charging ? T('CHARGING') : T('ON BATTERY')); });
       all(r, '.v-eta').forEach(function (e) { e.textContent = eta; });
       all(r, '.v-sig').forEach(function (e) { e.textContent = L.short; });
       all(r, '.v-up').forEach(function (e) { e.textContent = up; });
