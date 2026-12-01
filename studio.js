@@ -408,7 +408,7 @@
       '<div class="st-f st-bgf"><span>Background <em>swipe for more</em></span><div class="st-bgs" id="stBgs"></div>' +
       '<label class="st-own"><input type="file" accept="image/*" id="stOwn"><span><img class="ci" src="assets/crystal/ci-camera.webp?v=20261201" alt="Camera" width="22" height="22"> Use your own picture</span></label><small class="st-ownh">Your picture stays on this device. Nothing is uploaded.</small></div>' +
       '<div class="st-row"><div class="st-seg" id="stFmt" role="group" aria-label="Size"><button type="button" data-f="phone">Phone</button><button type="button" data-f="desk">Desktop</button></div>' +
-      '<div class="st-acts"><button type="button" class="btn btn-primary" id="stSave">⬇ Download wallpaper</button><button type="button" class="btn btn-ghost" id="stShare">Share</button></div></div>' +
+      '<div class="st-acts"><button type="button" class="btn btn-primary" id="stSave"><img class="ci" src="assets/crystal/ci-install.webp?v=20261201" alt="Download" width="16" height="16" style="vertical-align:-3px;margin-right:6px">Download wallpaper</button><button type="button" class="btn btn-ghost" id="stShare">Share</button></div></div>' +
       '<p class="st-note" id="stNote" aria-live="polite"></p></div></div></div>' +
       // planet of the day
       '<div class="st-pane" data-p="planet"><p class="st-lead">The Weather Station surveys 8 real, player-charted worlds every day. Pick one of today’s and wear it. Tomorrow there are 8 new ones.</p>' +
@@ -416,7 +416,7 @@
       '<div class="st-form"><div class="st-f"><span>Size</span><div class="st-seg" id="stPFmt"><button type="button" data-f="phone">Phone</button><button type="button" data-f="desk">Desktop</button></div></div>' +
       '<div class="st-f" id="stPFitF"><span>Picture</span><div class="st-seg" id="stPFit" role="group" aria-label="Picture"><button type="button" data-m="fill">Fill screen</button><button type="button" data-m="frame">Framed</button></div></div>' +
       '<div class="st-f st-zoomf" id="stPZF"><span>Zoom</span><div class="st-zrow"><button type="button" id="stPZm" aria-label="Zoom out">−</button><input type="range" id="stPZ" min="1" max="4" step="0.01" value="1" aria-label="Zoom"><button type="button" id="stPZp" aria-label="Zoom in">+</button><button type="button" id="stPZr">Reset</button></div><small>Drag the picture to move it · pinch or scroll to zoom</small></div>' +
-      '<div class="st-acts"><button type="button" class="btn btn-primary" id="stPSave">⬇ Download today’s planet</button><button type="button" class="btn btn-ghost" id="stPShare">Share</button>' +
+      '<div class="st-acts"><button type="button" class="btn btn-primary" id="stPSave"><img class="ci" src="assets/crystal/ci-install.webp?v=20261201" alt="Download" width="16" height="16" style="vertical-align:-3px;margin-right:6px">Download today’s planet</button><button type="button" class="btn btn-ghost" id="stPShare">Share</button>' +
       '<a class="btn btn-ghost" id="stPMap" target="_blank" rel="noopener">Fly there on the map →</a></div>' +
       '<p class="st-note st-credit" id="stPCredit"></p><p class="st-note" id="stPNote" aria-live="polite"></p></div>' +
       '<div class="st-prev"><canvas id="stPCv" aria-label="Planet of the day preview"></canvas></div></div></div>' +
