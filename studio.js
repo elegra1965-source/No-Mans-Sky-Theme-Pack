@@ -406,7 +406,7 @@
       // 2026-10-14: preview column also holds the background strip and one row of size + download + share
       '<div class="st-side"><div class="st-prev"><canvas id="stCv" aria-label="Wallpaper preview"></canvas></div>' +
       '<div class="st-f st-bgf"><span>Background <em>swipe for more</em></span><div class="st-bgs" id="stBgs"></div>' +
-      '<label class="st-own"><input type="file" accept="image/*" id="stOwn"><span>📷 Use your own picture</span></label><small class="st-ownh">Your picture stays on this device. Nothing is uploaded.</small></div>' +
+      '<label class="st-own"><input type="file" accept="image/*" id="stOwn"><span><img class="ci" src="assets/crystal/ci-camera.webp?v=20261201" alt="Camera" width="22" height="22"> Use your own picture</span></label><small class="st-ownh">Your picture stays on this device. Nothing is uploaded.</small></div>' +
       '<div class="st-row"><div class="st-seg" id="stFmt" role="group" aria-label="Size"><button type="button" data-f="phone">Phone</button><button type="button" data-f="desk">Desktop</button></div>' +
       '<div class="st-acts"><button type="button" class="btn btn-primary" id="stSave">⬇ Download wallpaper</button><button type="button" class="btn btn-ghost" id="stShare">Share</button></div></div>' +
       '<p class="st-note" id="stNote" aria-live="polite"></p></div></div></div>' +
