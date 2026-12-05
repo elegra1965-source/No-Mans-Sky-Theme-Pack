@@ -26,7 +26,7 @@
 .st-pad i{position:absolute;right:2px;bottom:0;font-style:normal;font-family:'Orbitron',monospace;font-size:.5rem;color:rgba(240,165,0,.85)}
 .st-bgs{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 8px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
 .st-bgs button{position:relative;flex:0 0 78px;height:132px;scroll-snap-align:start;border-radius:7px;border:2px solid transparent;background:#0a1119 center/cover no-repeat;cursor:pointer;overflow:hidden;min-width:0}
-.st-bgs button span{position:absolute;left:0;right:0;bottom:0;padding:10px 2px 3px;font-family:'Rajdhani',sans-serif;font-size:.68rem;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.75));line-height:1.1}
+.st-bgs button span{position:absolute;left:0;right:0;bottom:0;padding:10px 2px 3px;font-family:'Rajdhani',sans-serif;font-size:.68rem;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.75));line-height:1.1;overflow-wrap:anywhere}
 .st-bgs button.on{border-color:var(--cyan);box-shadow:0 0 12px rgba(0,229,255,.4)}
 .st-own{position:relative;display:inline-flex;align-items:center;gap:6px;margin-top:6px;padding:7px 12px;border:1px dashed rgba(0,229,255,.5);border-radius:7px;color:var(--cyan);font-family:'Rajdhani',sans-serif;font-weight:600;font-size:.9rem;cursor:pointer;max-width:100%}
 .st-own:hover,.st-own:focus-within{background:rgba(0,229,255,.08);border-style:solid}
