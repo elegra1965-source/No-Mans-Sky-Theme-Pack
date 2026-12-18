@@ -206,3 +206,25 @@ body.calm .wm .face .pc::before{animation:none}
 @media(min-width:760px){.wm .wmc.pod{grid-column:1/-1;justify-self:center;width:100%;max-width:560px}}
 
 .dg .pdisc{display:block;width:84px;height:84px;margin:0 auto 8px;border-radius:50%;object-fit:cover;border:1px solid rgba(0,229,255,.35)}
+
+/* Clock style: filled segments (matches the NMS Widgets app clock) */
+.wm .face.fill{border:0;background:none;box-shadow:none;filter:drop-shadow(0 0 2.2cqw rgba(0,229,255,.5))}
+.wm .face.fill::before,.wm .face.fill::after{content:none}
+.wm .face.fill .sgv{position:absolute;inset:-2%;width:104%;height:104%;z-index:0;overflow:visible}
+.wm .face.fill .sg{fill:#1a2632;stroke:#0a1219;stroke-width:.4}
+.wm .face.fill .sg.h{fill:#f0a800}.wm .face.fill .sg.m{fill:#1fdcf2}
+.wm .face.fill .rim{fill:none;stroke:#1fdcf2;stroke-width:1.6;filter:drop-shadow(0 0 1.2px #1fdcf2)}
+.wm .face.fill .pc{z-index:0}
+.wm .face.fill .g{z-index:1;background:rgba(190,208,224,.62);filter:none;opacity:1}
+.wm .face.fill .g.h,.wm .face.fill .g.m{background:#071420;filter:none}
+.wm .face.fill .hand.h{background:#f0a800;box-shadow:0 0 0 1.5px #03121c}
+.wm .face.fill .hand.m{background:#1fdcf2;box-shadow:0 0 0 1.5px #03121c}
+.wm .face.fill .hand.s{background:#fff;box-shadow:0 0 0 1px #03121c}
+.wm .face.fill .dot{background:#fff;box-shadow:0 0 0 1.5px #03121c}
+.wm .face.fill .lt{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;clip-path:circle(35% at 50% 50%)}
+.wm .face.fill .lt path{fill:none;stroke:#eaffff;stroke-width:1.2;stroke-linejoin:round;stroke-linecap:round;opacity:0;filter:drop-shadow(0 0 .6px #0b6a85) drop-shadow(0 0 2px #1fdcf2);animation:nmsbolt 5.4s linear infinite}
+.wm .face.fill .lt .b2{animation-duration:7.3s;animation-delay:-2.6s}
+@keyframes nmsbolt{0%,84%{opacity:0}85%{opacity:.95}87%{opacity:.25}89%{opacity:1}92%,100%{opacity:0}}
+body.calm .wm .face.fill .lt path{animation:none}
+@media(prefers-reduced-motion:reduce){.wm .face.fill .lt path{animation:none}}
+

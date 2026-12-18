@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <script>/* the old *.netlify.app address is retired: one family domain so the Traveller ID cookie reaches every app */if(/\.netlify\.app$/.test(location.hostname))location.replace("https://theme.nomansskyhub.app"+location.pathname+location.search+location.hash);</script>
-<script src="/lang.js?v=17"></script>
+<script src="/lang.js?v=18"></script>
 <script>/* visitor stats: GoatCounter (free, no cookies), same dashboard as the Hub; pages are recorded as host/path */(function(){if(!/(^|\.)nomansskyhub\.app$/.test(location.hostname))return;window.goatcounter={path:function(p){return location.host+p}};var s=document.createElement("script");s.async=true;s.src="https://gc.zgo.at/count.js";s.setAttribute("data-goatcounter","https://nomansskyhub.goatcounter.com/count");document.head.appendChild(s);})();</script>
 <script src="/nms-update.js?v=20261112" defer></script>
 <script src="/nms-events.js?v=20261123" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="stylesheet" href="wmini.css?v=20261216">
+<link rel="stylesheet" href="wmini.css?v=20261218">
 <link rel="stylesheet" href="pet.css?v=20261216">
-<script src="wmini.js?v=20261216"></script>
+<script src="wmini.js?v=20261218"></script>
 <script src="pet.js?v=20261216"></script>
 <script src="nms-expedition.js?v=20261125"></script>
 <script src="expedition.js"></script>
@@ -185,7 +185,7 @@
     app.innerHTML = '<div class="card wm"><div class="kick">NMS Clock</div><div class="mini pg" id="ck"><div class="mw"><div class="clk" id="ckc"></div></div></div>' +
       '<details class="edit" id="cko"><summary class="muted">Options</summary><div class="opt"><label class="lb">Face</label><div class="seg" id="o-mode"><button type="button" data-v="analog">Portal ring</button><button type="button" data-v="digital">Digital HUD</button></div>' +
       '<label class="lb">Hours</label><div class="seg" id="o-h"><button type="button" data-v="12">12h AM/PM</button><button type="button" data-v="24">24h</button></div>' +
-      '<div id="o-an"><label class="lb">Numbers</label><div class="seg" id="o-n"><button type="button" data-v="0">Off</button><button type="button" data-v="1">1 to 12</button></div></div>' +
+      '<div id="o-an"><label class="lb">Style</label><div class="seg" id="o-s"><button type="button" data-v="ring">Glyph ring</button><button type="button" data-v="fill">Filled segments</button></div><label class="lb">Numbers</label><div class="seg" id="o-n"><button type="button" data-v="0">Off</button><button type="button" data-v="1">1 to 12</button></div></div>' +
       '<div id="o-dg"><label class="lb">World clock</label><select id="o-tz"></select><button class="btn" id="o-new" type="button" style="margin-top:8px">New view</button></div></div></details>' + foot() + '</div>';
     var st = document.createElement('style');
     st.textContent = '.wm .mini.pg{margin:12px auto 8px;max-width:440px;aspect-ratio:1/1;width:100%}.wm .opt .seg{display:flex;gap:6px;margin:4px 0 10px}.wm .opt .seg button{flex:1;padding:9px 6px;border-radius:9px;border:1px solid rgba(0,229,255,.3);background:transparent;color:#cfe0f0;font:inherit;font-size:.8rem;cursor:pointer}.wm .opt .seg button.on{background:rgba(0,229,255,.18);border-color:#00e5ff;color:#fff}.wm .opt select{width:100%;padding:9px;border-radius:9px;background:#0b141c;color:#cfe0f0;border:1px solid rgba(0,229,255,.3)}';
@@ -193,11 +193,12 @@
     NMSW.clock(document.getElementById('ckc'));
     var tzs = document.getElementById('o-tz'); tzs.innerHTML = NMSW.PLACES.map(function(p){ return '<option value="'+p[1]+'">'+p[0]+'</option>'; }).join('');
     var sync = function(){ var P = NMSW.clockPrefs();
-      [['o-mode', P.mode], ['o-h', P.h24 ? '24' : '12'], ['o-n', P.nums ? '1' : '0']].forEach(function(x){ [].forEach.call(document.querySelectorAll('#'+x[0]+' button'), function(b){ b.classList.toggle('on', b.dataset.v === x[1]); }); });
+      [['o-mode', P.mode], ['o-h', P.h24 ? '24' : '12'], ['o-n', P.nums ? '1' : '0'], ['o-s', P.style]].forEach(function(x){ [].forEach.call(document.querySelectorAll('#'+x[0]+' button'), function(b){ b.classList.toggle('on', b.dataset.v === x[1]); }); });
       document.getElementById('o-an').style.display = P.mode === 'analog' ? '' : 'none'; document.getElementById('o-dg').style.display = P.mode === 'digital' ? '' : 'none'; tzs.value = P.tz; };
     var upd = function(k, v){ var P = Object.assign({}, NMSW.clockPrefs()); P[k] = v; NMSW.saveClockPrefs(P); sync(); };
     document.getElementById('o-mode').onclick = function(e){ if (e.target.dataset.v) upd('mode', e.target.dataset.v); };
     document.getElementById('o-h').onclick = function(e){ if (e.target.dataset.v) upd('h24', e.target.dataset.v === '24'); };
+    document.getElementById('o-s').onclick = function(e){ if (e.target.dataset.v) upd('style', e.target.dataset.v); };
     document.getElementById('o-n').onclick = function(e){ if (e.target.dataset.v) upd('nums', e.target.dataset.v === '1'); };
     tzs.onchange = function(){ upd('tz', tzs.value); };
     document.getElementById('o-new').onclick = function(){ NMSW.newScene(); };

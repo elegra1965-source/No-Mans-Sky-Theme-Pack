@@ -84,11 +84,19 @@
   /* ---------- clock ---------- */
   var FACE12 = '0123456789AB'.split('');
   var PLACES = [['UTC', 'UTC', 'UTC'], ['London', 'Europe/London', 'LONDON'], ['New York', 'America/New_York', 'NEW YORK'], ['Los Angeles', 'America/Los_Angeles', 'LOS ANGELES'], ['Berlin', 'Europe/Berlin', 'BERLIN'], ['Tokyo', 'Asia/Tokyo', 'TOKYO'], ['Sydney', 'Australia/Sydney', 'SYDNEY']];
-  function clockPrefs() { var p = { mode: 'analog', h24: false, nums: false, tz: 'UTC' }; try { var s = JSON.parse(LSg('nms-w-clk') || 'null'); if (s) { p.mode = s.mode === 'digital' ? 'digital' : 'analog'; p.h24 = !!s.h24; p.nums = !!s.nums; if (s.tz) p.tz = s.tz; } } catch (e) {} return p; }
+  function clockPrefs() { var p = { mode: 'analog', h24: false, nums: false, tz: 'UTC', style: 'ring' }; try { var s = JSON.parse(LSg('nms-w-clk') || 'null'); if (s) { p.mode = s.mode === 'digital' ? 'digital' : 'analog'; p.h24 = !!s.h24; p.nums = !!s.nums; p.style = s.style === 'fill' ? 'fill' : 'ring'; if (s.tz) p.tz = s.tz; } } catch (e) {} return p; }
   var PR = clockPrefs();
   function saveClockPrefs(p) { PR = p; LSs('nms-w-clk', JSON.stringify(p)); clockRefresh(); }
   function placeOf(tz) { for (var i = 0; i < PLACES.length; i++) if (PLACES[i][1] === tz) return PLACES[i]; return PLACES[0]; }
   function worldTime(d) { var p = placeOf(PR.tz), s; try { s = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hour12: !PR.h24, timeZone: p[1] }).format(d); } catch (e) { s = pad(d.getUTCHours()) + ':' + pad(d.getUTCMinutes()); } return { label: p[2], t: s.toUpperCase() }; }
+  var LIGHTNING = '<svg class="lt" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path class="b1" d="M57 19L51.5 30L56.5 32L47 46L52 48L44 62"/><path class="b2" d="M67 41L59 47L63.5 50.5L55 58"/></svg>';
+  function segSVG(hi, mi) {
+    function pt(r, a) { a = a * Math.PI / 180; return (50 + r * Math.sin(a)).toFixed(2) + ' ' + (50 - r * Math.cos(a)).toFixed(2); }
+    var s = '<svg class="sgv" viewBox="0 0 100 100" aria-hidden="true" focusable="false">';
+    for (var i = 0; i < 12; i++) { var a0 = i * 30 - 13, a1 = i * 30 + 13;
+      s += '<path class="sg' + (i === mi ? ' m' : (i === hi ? ' h' : '')) + '" d="M' + pt(49.4, a0) + 'A49.4 49.4 0 0 1 ' + pt(49.4, a1) + 'L' + pt(37.6, a1) + 'A37.6 37.6 0 0 0 ' + pt(37.6, a0) + 'Z"/>'; }
+    return s + '<circle class="rim" cx="50" cy="50" r="36.4"/></svg>';
+  }
   function clockHTML(d) {
     var h = d.getHours(), m = d.getMinutes(), s = d.getSeconds(), ap = h < 12 ? 'AM' : 'PM', h12 = (h % 12) || 12;
     if (PR.mode === 'digital') {
@@ -103,16 +111,17 @@
       g += '<i class="g' + (i === mi ? ' m' : (i === hi ? ' h' : '')) + '" style="--gm:url(' + glyph(c) + ');left:' + (50 + 44.8 * x).toFixed(1) + '%;top:' + (50 - 44.8 * y).toFixed(1) + '%"></i>';
       if (PR.nums) nums += '<span class="nm' + (i === mi ? ' m' : (i === hi ? ' h' : '')) + '" style="left:' + (50 + 32.5 * x).toFixed(1) + '%;top:' + (50 - 32.5 * y).toFixed(1) + '%">' + (i || 12) + '</span>';
     });
-    return '<div class="face" data-n="' + (PR.nums ? 1 : 0) + '"><div class="pc" style="--pd:-' + ((Date.now() / 1000) % 7).toFixed(2) + 's"><video class="pv" muted loop playsinline autoplay preload="auto"></video></div>' + g + nums +
+    return '<div class="face' + (PR.style === 'fill' ? ' fill' : '') + '" data-n="' + (PR.nums ? 1 : 0) + '" data-s="' + PR.style + '">' + (PR.style === 'fill' ? segSVG(hi, mi) + LIGHTNING : '') + '<div class="pc" style="--pd:-' + ((Date.now() / 1000) % 7).toFixed(2) + 's"><video class="pv" muted loop playsinline autoplay preload="auto"></video></div>' + g + nums +
       '<div class="hand h" style="transform:rotate(' + (((h % 12) + m / 60) * 30) + 'deg)"></div><div class="hand m" style="transform:rotate(' + ((m + s / 60) * 6) + 'deg)"></div><div class="hand s" style="transform:rotate(' + (s * 6) + 'deg)"></div><i class="dot"></i>' +
       '<div class="ap">' + (PR.h24 ? pad(h) + ':' + pad(m) : ap) + '</div></div>';
   }
   var clocks = [];
   function clockTick(el, d, force) {
     var f = el.firstElementChild;
-    if (!force && PR.mode === 'analog' && f && f.classList.contains('face') && f.getAttribute('data-n') === (PR.nums ? '1' : '0')) {
+    if (!force && PR.mode === 'analog' && f && f.classList.contains('face') && f.getAttribute('data-n') === (PR.nums ? '1' : '0') && f.getAttribute('data-s') === PR.style) {
       var hh = d.getHours(), mm = d.getMinutes(), ss = d.getSeconds(), hi = hh % 12, mi = Math.round(mm / 5) % 12;
       all(f, '.g').forEach(function (g, i) { g.className = 'g' + (i === mi ? ' m' : (i === hi ? ' h' : '')); });
+      all(f, '.sg').forEach(function (g, i) { g.setAttribute('class', 'sg' + (i === mi ? ' m' : (i === hi ? ' h' : ''))); });
       all(f, '.nm').forEach(function (g, i) { g.className = 'nm' + (i === mi ? ' m' : (i === hi ? ' h' : '')); });
       f.querySelector('.hand.h').style.transform = 'rotate(' + (((hh % 12) + mm / 60) * 30) + 'deg)';
       f.querySelector('.hand.m').style.transform = 'rotate(' + ((mm + ss / 60) * 6) + 'deg)';
