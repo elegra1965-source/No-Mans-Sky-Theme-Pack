@@ -3,13 +3,15 @@
 <head>
 <meta charset="utf-8">
 <script>/* the old *.netlify.app address is retired: one family domain so the Traveller ID cookie reaches every app */if(/\.netlify\.app$/.test(location.hostname))location.replace("https://theme.nomansskyhub.app"+location.pathname+location.search+location.hash);</script>
-<script src="/lang.js?v=15"></script>
+<script src="/lang.js?v=16"></script>
 <script>/* visitor stats: GoatCounter (free, no cookies), same dashboard as the Hub; pages are recorded as host/path */(function(){if(!/(^|\.)nomansskyhub\.app$/.test(location.hostname))return;window.goatcounter={path:function(p){return location.host+p}};var s=document.createElement("script");s.async=true;s.src="https://gc.zgo.at/count.js";s.setAttribute("data-goatcounter","https://nomansskyhub.goatcounter.com/count");document.head.appendChild(s);})();</script>
 <script src="/nms-update.js?v=20261112" defer></script>
 <script src="/nms-events.js?v=20261123" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="stylesheet" href="wmini.css?v=20261108">
-<script src="wmini.js?v=20261126"></script>
+<link rel="stylesheet" href="wmini.css?v=20261216">
+<link rel="stylesheet" href="pet.css?v=20261216">
+<script src="wmini.js?v=20261216"></script>
+<script src="pet.js?v=20261216"></script>
 <script src="nms-expedition.js?v=20261125"></script>
 <script src="expedition.js"></script>
 <title>NMS Widgets · No Man's Sky Theme Pack</title>
@@ -30,7 +32,7 @@
 <script>
 /* Each widget gets its own install name/icon: pick the manifest before the browser reads it. */
 (function(){
-  var W = ['clock','status','weather','portal','planet'];
+  var W = ['clock','status','weather','portal','planet','pet'];
   var w = new URLSearchParams(location.search).get('w');
   if (W.indexOf(w) < 0) w = '';
   window.NMS_W = w;
@@ -169,6 +171,7 @@
        ['weather','Weather Scan','Your local weather as a planetary scan, with hazard level'],
        ['portal','Home Planet','Your home glyphs, plus the system, planet, race and economy'],
        ['planet','Planet of the Day','A charted world matched to your weather, with a quote of the day'],
+       ['pet','Companion of the Day','Today\'s rare pet, what to bring to tame it, and where to find it'],
        ['countdown','Expedition','Time left in the current expedition']].map(function(p){
          var href = p[0]==='countdown' ? 'countdown.html' : 'widgets.html?w=' + p[0];
          return '<a class="pick" href="'+href+'"><b>'+p[1]+'</b><span>'+p[2]+'</span></a>';
@@ -272,6 +275,12 @@
     document.getElementById('pm').onclick = function(){ NMSW.locate().then(function(){ NMSW.potdRun(S, true); document.getElementById('msg').textContent = 'Matched to your local weather.'; }).catch(function(){ document.getElementById('msg').textContent = 'Location was not shared, so sample weather stays.'; }); };
     document.getElementById('pr').onclick = function(){ NMSW.potdRun(S, true); };
     if (!LS('nms-w-loc')) document.getElementById('msg').textContent = 'Showing sample weather until you tap Match my weather.';
+  }
+
+  if (W === 'pet'){
+    document.title = 'Companion of the Day';
+    app.innerHTML = '<div class="card wm"><div class="kick">Companion of the day</div><div id="ptw"></div>' + foot() + '</div>';
+    NMSPet.full(document.getElementById('ptw'));
   }
 
   if (W === 'portal'){
@@ -424,7 +433,7 @@
         (hp && hp.sentinels ? cell('SENTINELS', hp.sentinels) : '') + (hp && hp.resources ? cell('RESOURCES', hp.resources) : '');
       $('facts').hidden = false;
       var mapUrl = MAP + '/?arrival=1&addr=1' + hex.slice(1) + '&galaxy=' + g;
-      var almUrl = ab ? 'https://nmsalmanac.com/planet/' + encodeURIComponent(String(GAL[g] || '').toLowerCase().replace(/[\s']+/g, '-')) + '/' + ab.portal : 'https://nmsalmanac.com';
+      var almUrl = ab ? 'https://nmsalmanac.com/planet/' + encodeURIComponent(String(GAL[g] || '').toLowerCase().replace(/[\s']+/g, '-')) + '/' + ab.portal + '?ref=nmshub-map' : 'https://nmsalmanac.com/?ref=nmshub-map';
       var almCr = al ? ' · Data: <a class="alm" href="' + esc(almUrl) + '" target="_blank" rel="noopener">NMS Almanac</a>' : '';
       $('src').innerHTML = mp ? '✓ Charted on the <a href="' + esc(mapUrl) + '" target="_blank" rel="noopener">Galactic Map</a>' + (mp.editorName ? ' · by ' + esc(mp.editorName) : '') + (hv ? ' and Voyager\'s Haven' : '') + almCr
         : hv ? '✓ Charted on <a href="' + esc(hv.url) + '" target="_blank" rel="noopener">Voyager\'s Haven</a>' + (hv.discoveredBy ? ' · found by ' + esc(hv.discoveredBy) : '') + almCr

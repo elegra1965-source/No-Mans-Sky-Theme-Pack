@@ -306,7 +306,7 @@
     var slug = String(w.galaxy).toLowerCase().replace(/[\s']+/g, '-');
     w.glyph = a.portal; w.raw = String(a.desc || '').replace(/ (Planet|Moon)$/, ''); w.weather = a.weather || w.weather;
     w.extreme = a.extreme; w.sent = a.sent; w.disc = a.disc; w.discS = a.discS;
-    w.almUrl = 'https://nmsalmanac.com/planet/' + encodeURIComponent(slug) + '/' + a.portal;
+    w.almUrl = 'https://nmsalmanac.com/planet/' + encodeURIComponent(slug) + '/' + a.portal + '?ref=nmshub-map';
   }
   function drawPlanet(cv, w, fmt, who, view) {
     var W = SIZES[fmt][0], H = SIZES[fmt][1], desk = fmt === 'desk', fill = desk || !!(view && view.fill), vz = view || {};
@@ -390,6 +390,7 @@
       '<div class="st-tabs" role="tablist">' +
       '<button type="button" class="st-tab on" role="tab" aria-selected="true" data-t="portal"><span>◈ Traveller wallpaper</span><small>Your name and home portal glyphs, built into a wallpaper</small></button>' +
       '<button type="button" class="st-tab" role="tab" aria-selected="false" data-t="planet"><span>◉ Planet of the day</span><small>Wear one of today\'s real player-charted planets</small></button>' +
+      '<button type="button" class="st-tab" role="tab" aria-selected="false" data-t="pet"><span>◇ Companion of the day</span><small>Wear today\'s rare pet as a scan card, with what to bring to tame it</small></button>' +
       '<button type="button" class="st-tab" role="tab" aria-selected="false" data-t="exp"><span>⧗ Expedition countdown</span><small>A live countdown to the end of the current expedition</small></button></div>' +
       // portal wallpaper
       '<div class="st-pane on" data-p="portal"><div class="st-grid">' +
@@ -420,6 +421,13 @@
       '<a class="btn btn-ghost" id="stPMap" target="_blank" rel="noopener">Fly there on the map →</a></div>' +
       '<p class="st-note st-credit" id="stPCredit"></p><p class="st-note" id="stPNote" aria-live="polite"></p></div>' +
       '<div class="st-prev"><canvas id="stPCv" aria-label="Planet of the day preview"></canvas></div></div></div>' +
+      // companion of the day
+      '<div class="st-pane" data-p="pet"><p class="st-lead">One rare pet a day, the same for everyone, from the Xenodex. Your name, its portal address and what to bring to tame it, built into a wallpaper.</p><div class="st-grid">' +
+      '<div class="st-form"><p class="st-note" id="stCName"></p>' +
+      '<div class="st-acts"><button type="button" class="btn btn-primary" id="stCSave"><img class="ci" src="assets/crystal/ci-install.webp?v=20261201" alt="Download" width="16" height="16" style="vertical-align:-3px;margin-right:6px">Download today’s companion</button><button type="button" class="btn btn-ghost" id="stCShare">Share</button>' +
+      '<a class="btn btn-ghost" id="stCMap" target="_blank" rel="noopener">Fly there on the map →</a></div>' +
+      '<p class="st-note st-credit" id="stCCredit"></p><p class="st-note" id="stCNote" aria-live="polite"></p></div>' +
+      '<div class="st-prev"><canvas id="stCCv" aria-label="Companion of the day preview"></canvas></div></div></div>' +
       // expedition
       '<div class="st-pane" data-p="exp"><div class="st-exp" id="stExp"><div class="st-exp-k" id="stExpK">EXPEDITION</div><div class="st-exp-t" id="stExpT">Reading the Atlas…</div>' +
       '<div class="st-exp-c" id="stExpC">-- : -- : -- : --</div><div class="st-exp-bar"><span id="stExpBar"></span></div><div class="st-exp-s" id="stExpS"></div></div>' +
@@ -597,6 +605,21 @@
     $('stPSave').addEventListener('click', function () { if (worlds.length) exportPng(pcv, pname(), pnote); });
     $('stPShare').addEventListener('click', function () { if (worlds.length) sharePng(pcv, pname(), 'Today’s No Man\'s Sky planet of the day, from weather.nomansskyhub.app', pnote); });
 
+    /* companion of the day (pet.js draws it) */
+    var ccv = $('stCCv'), cnote = function (t) { $('stCNote').textContent = t; }, cpet = null, cOn = false;
+    function drawCompanion() {
+      if (!window.NMSPet) { cnote('Couldn’t load the companion.'); return; }
+      $('stCName').textContent = 'The name on the card is your Traveller name from the Traveller wallpaper tab.';
+      NMSPet.wallpaper(ccv, st.name).then(function (p) {
+        if (!p) return; cpet = p; var L = NMSPet.links(p); $('stCMap').href = L.map;
+        $('stCCredit').innerHTML = 'Pet data and photo: <a href="' + L.card + '" target="_blank" rel="noopener">Xenodex</a> <span>by Belchior and the NMS Coordinate Exchange community.</span>';
+      });
+    }
+    function loadCompanion() { if (cOn) { drawCompanion(); return; } cOn = true; drawCompanion(); }
+    function cname() { return 'nms-companion-of-the-day-' + new Date().toISOString().slice(0, 10) + '-' + (cpet ? cpet.name.toLowerCase().replace(/[^a-z0-9]+/g, '-') : 'pet') + '.png'; }
+    $('stCSave').addEventListener('click', function () { if (cpet) exportPng(ccv, cname(), cnote); });
+    $('stCShare').addEventListener('click', function () { if (cpet) sharePng(ccv, cname(), 'Today’s No Man\'s Sky companion of the day, from theme.nomansskyhub.app', cnote); });
+
     /* expedition */
     var EX = null, expOn = false;
     function pad2(n) { return (n < 10 ? '0' : '') + n; }
@@ -630,10 +653,11 @@
       root.querySelectorAll('.st-tab').forEach(function (x) { var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-selected', on); });
       root.querySelectorAll('.st-pane').forEach(function (p) { p.classList.toggle('on', p.dataset.p === b.dataset.t); });
       if (b.dataset.t === 'planet') loadPlanets();
+      if (b.dataset.t === 'pet') loadCompanion();
       if (b.dataset.t === 'exp') loadExp();
       try { history.replaceState(null, '', '#studio-' + b.dataset.t); } catch (e) {}
     });
-    var m = location.hash.match(/^#studio-(portal|planet|exp)$/);
+    var m = location.hash.match(/^#studio-(portal|planet|pet|exp)$/);
     if (m) { var tb = root.querySelector('.st-tab[data-t="' + m[1] + '"]'); if (tb) { var acc = host.querySelector('details'); if (acc) acc.open = true; tb.click(); setTimeout(function () { host.scrollIntoView(); }, 300); } }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();

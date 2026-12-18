@@ -13,6 +13,7 @@ Part of the [No Man's Sky Hub](https://nomansskyhub.app) family of fan tools.
 - [What's in the pack](#whats-in-the-pack)
 - [Make it yours (new)](#make-it-yours-new)
 - [S Pen Icons (new, Android only)](#s-pen-icons-new-android-only)
+- [Good Lock QuickStar (new, Android only)](#good-lock-quickstar-new-android-only)
 - [Photo Mode Studio and Exosuit HUD Icons (new)](#photo-mode-studio-and-exosuit-hud-icons-new)
 - [New here? Take the tour](#new-here-take-the-tour)
 - [The site](#the-site)
@@ -60,7 +61,13 @@ The page now leads with this: the first buttons on the page are **✦ Make it yo
 - **Your own picture:** **📷 Use your own picture** under the backgrounds puts your name, glyphs and the rest on any photo you pick (a screenshot of your base, your ship…). It's shrunk and kept on your device only; nothing is uploaded.
 - **Planet of the day with NMS Almanac:** each of today's 8 worlds now also shows the real planet from [NMS Almanac](https://nmsalmanac.com): its picture (beside the name on phone wallpapers, bottom right on desktop ones, and on each card), the planet's own portal address, weather and sentinels, with the Almanac credited on the wallpaper and under the buttons. Voyager's Haven still picks the worlds.
 - **Home planet from NMS Almanac:** on the portal wallpaper, if no traveller has named your home system on the Galactic Map or Voyager's Haven, the home planet name now comes from [NMS Almanac](https://nmsalmanac.com) (shown as “planet name from NMS Almanac”). The **Home Planet widget** (widgets page) also uses the Almanac: the planet's type, weather, sentinels and picture, and the system's star, race, economy and conflict, with names a traveller gave still winning, and a “Data: NMS Almanac” link.
-- **Widgets grid (v44):** six live tiles, each a short working version of its widget: NMS Clock (portal ring or digital Traveller HUD with a world clock), Exosuit Status (battery, comms link, battery history), Weather Scan, Home Planet, Expedition, and **Planet of the Day** (the biome follows your local weather using the Weather Station rules, the date picks the planet from Voyager's Haven, with a quote of the day and planet info from NMS Almanac). Location is only requested when you tap *Match my weather*. Shared `wmini.js` / `wmini.css`.
+- **Widgets grid (v45):** seven live tiles, each a short working version of its widget: NMS Clock (portal ring or digital Traveller HUD with a world clock), Exosuit Status (battery, comms link, battery history), Weather Scan, Home Planet, Expedition, **Companion of the Day** (below) and **Planet of the Day** (the biome follows your local weather using the Weather Station rules, the date picks the planet from Voyager's Haven, with a quote of the day; since v45 the planet info and picture come live from NMS Almanac, credited under the widget). Location is only requested when you tap *Match my weather*. Shared `wmini.js` / `wmini.css`.
+- **Companion of the Day (v45):** one rare (SSS) pet a day, the same for everyone (a fixed shuffle of the Xenodex list, one per UTC day), as a live scan-visor tile and a widget page (`widgets.html?w=pet`, installs to the home screen like the others). It shows the pet's photo, class and type, **what to bring to tame it** (Ion Battery for Mechanical pets, Creature Pellets for the rest, with the tip to drop the bait on the ground first if it is aggressive), its galaxy, Xenodex ID, portal address as glyphs and hex, and **Dial on Hub** / **Show on map** buttons. The alien-font line switches to English and back. A matching **Companion of the day** tab in *Make it yours* builds today's pet into a 1080 x 1920 wallpaper with your Traveller name (drawn on your device, nothing uploaded). Pet list and photos are from the [Xenodex](https://xenodexnomanssky.fun) by Belchior and the NMS Coordinate Exchange community, used with permission; photos are our own cleaned copies in `assets/pets/`, and every Xenodex link carries `ref=nmshub-map`.
+
+![Companion of the Day widget on a phone](screenshots/18-companion-widget.jpg)
+
+![Companion of the day wallpaper in Traveller's Personalised HUD](screenshots/19-companion-wallpaper.jpg)
+
 - **Expedition countdown:** live time left in the current expedition (or until the next one), with a [home-screen widget page](https://theme.nomansskyhub.app/countdown.html) that installs like an app. Dates come from the No Man's Sky Wiki's List of Expeditions, redux runs included. Under the clock, the widget page also shows the live **Community Research** tier and progress (e.g. *Tier 2 of 2 · 41%*), read from Hello Games' official Galactic Atlas, the same number as its [Community Research](https://galacticatlas.nomanssky.com/poi/community-research) sidebar; tap it to open that page.
 
 **🔔 Tell me about new wallpapers & icons** (under Downloads) turns on a phone notification when something new is added. New things are listed in `updates.json` (`id`, `date`, `en` text); the Weather station's alert server sends the newest one once (`nms-push.js`).
@@ -97,6 +104,18 @@ Six No Man's Sky floating icons and pointers for the Samsung Galaxy S Pen, to us
 ![S Pen Icons on desktop](screenshots/11-spen-icons-desktop.jpg)
 
 </details>
+
+## Good Lock QuickStar (new, Android only)
+
+A folded section for Samsung Galaxy phones: put No Man's Sky pictures on the Quick Panel buttons with Good Lock > QuickStar > Edit panel style > Panel button layout. Fan-made and AI-assisted, not official.
+
+- **Three styles:** A plain (one picture sliced across every button), A with icons (the same plus NMS icons on 6 buttons) and B showcase (a different picture on every button). Set A and set B are one zip each. The note says it is what could be done, so trial and error is expected.
+- **Numbered buttons:** every picture file starts with its button number (1 to 16) and each zip has a Number guide picture, so any style can go on any button.
+- **6 steps with pictures:** Panel theme, the + button and the seven Theme Park colours (hex codes shown as text, so they can be copied), with a picture marking where each goes.
+- Coloured rims on Dark mode (5) and Sound (7) so the phone's own moon and speaker still look part of the set.
+- Android only. Translated into the same languages as the rest of the site. Code in `quickstar.css` and the section in `index.html`, images and zips in `assets/quickstar/`.
+
+![Good Lock QuickStar section on a phone](screenshots/20-quickstar-phone.jpg)
 
 ## Photo Mode Studio and Exosuit HUD Icons (new)
 
@@ -178,6 +197,7 @@ A plain HTML/CSS/JavaScript site with no build step. Deployed on Netlify straigh
 | `spen.js`, `spen.css`, `assets/spen/` | The S Pen Icons card and its downloads |
 | `assets/crystal/` | Crystal icons and the framed tool icons used on the page |
 | `wmini.js`, `wmini.css`, `assets/potd-facts.json`, `assets/portal-centre.mp4` | The live widget tiles and widget pages (clock, status, weather scan, home planet, planet of the day) |
+| `pet.js`, `pet.css`, `assets/pets/` | Companion of the Day: tile, widget page, wallpaper drawing, 448 pet photos and `pets.json` |
 | `expedition.js`, `countdown.html`, `countdown.webmanifest` | Expedition dates from the NMS Wiki and the installable countdown widget page |
 | `_redirects` | Same-origin proxy `/nms-api/*` to the Galactic Atlas API (Community Research on the countdown page) |
 | `preview.html` | Full phone preview |

@@ -249,10 +249,40 @@
   function infoHTML(p) {
     return '<div class="dg"><div><div class="row"><span>' + T('Flora') + '</span><b>' + esc(p.flora) + '</b></div><div class="row"><span>' + T('Fauna') + '</span><b>' + esc(p.fauna) + '</b></div>' +
       '<div class="row"><span>' + T('System') + '</span><b translate="no">' + esc(p.sys) + '</b></div><div class="row"><span>' + T('Galaxy') + '</span><b translate="no">' + esc(p.galaxy) + '</b></div>' +
-      '<div class="row"><span>' + T('Race') + '</span><b>' + esc(p.race) + '</b></div><div class="row"><span>' + T('Economy') + '</span><b>' + esc(p.econ) + '</b></div></div>' +
-      '<div><div class="pg">' + glyphRow(p.glyph) + '</div><div class="hexl" translate="no">' + esc(String(p.glyph).toUpperCase()) + '</div></div></div>' +
+      '<div class="row"><span>' + T('Race') + '</span><b>' + esc(p.race) + '</b></div><div class="row"><span>' + T('Economy') + '</span><b>' + esc(p.econ) + '</b></div>' +
+      (p.sent ? '<div class="row"><span>' + T('Sentinels') + '</span><b>' + esc(p.sent) + '</b></div>' : '') +
+      (p.land ? '<div class="row"><span>' + T('Terrain') + '</span><b>' + esc(p.land + (p.tier ? ' · ' + p.tier : '')) + '</b></div>' : '') + '</div>' +
+      '<div>' + (p.disc ? '<img class="pdisc" src="' + esc(p.disc) + '" alt="' + esc(T('Planet picture')) + ': ' + esc(p.name) + '" width="84" height="84" loading="lazy">' : '') + '<div class="pg">' + glyphRow(p.glyph) + '</div><div class="hexl" translate="no">' + esc(String(p.glyph).toUpperCase()) + '</div></div></div>' +
       '<div class="chips">' + p.res.map(function (r) { return '<i>' + esc(r) + '</i>'; }).join('') + '</div>' +
-      '<div class="cred">' + T('Charted by') + ' <span translate="no">' + esc(p.by) + '</span>' + (p.extreme ? ' · ' + T('extreme weather') : '') + '. ' + T('Data: Voyager\'s Haven. Planet info and pictures: NMS Almanac.') + '</div>';
+      '<div class="cred">' + T('Charted by') + ' <span translate="no">' + esc(p.by) + '</span>' + (p.extreme ? ' · ' + T('extreme weather') : '') + '. ' + (p.alm ? T('Data: Voyager\'s Haven. Planet info and pictures: NMS Almanac.').replace('NMS Almanac', '<a href="' + esc(p.almUrl) + '" target="_blank" rel="noopener" translate="no">NMS Almanac</a>') : T('Data: Voyager\'s Haven.')) + '</div>';
+  }
+  /* 2026-12-11: planet info now comes from the NMS Almanac (read through the Galactic Map's server, key kept there),
+     same call as the Weather Station survey and the HUD wallpaper maker. Haven still picks the world and who charted it. */
+  var ALM = 'https://map.nomansskyhub.app/.netlify/functions/almanac', ALK = 'nmsw_alm2';
+  function almGet(k) { try { var o = JSON.parse(LSg(ALK) || '{}'), e = o[k]; return e && Date.now() - e.t < 864e5 ? e.v : undefined; } catch (e) { return undefined; } }
+  function almPut(k, v) { try { var o = JSON.parse(LSg(ALK) || '{}'); o[k] = { t: Date.now(), v: v }; LSs(ALK, JSON.stringify(o)); } catch (e) {} }
+  function almFetch(p, H) {
+    var gi = (H.meta && H.meta.galaxies || {})[p.galaxy] || 0, k = gi + ':' + String(p.glyph).slice(1), c = almGet(k);
+    if (c !== undefined) return Promise.resolve(c);
+    var ctl = window.AbortController ? new AbortController() : null, tm = setTimeout(function () { if (ctl) ctl.abort(); }, 6000);
+    return fetch(ALM + '?addr=' + encodeURIComponent(p.glyph) + '&galaxy=' + gi, ctl ? { signal: ctl.signal } : {})
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d || !d.ok) return null;
+        var want = String(p.name || '').toLowerCase(), b = null;
+        (d.found && d.bodies || []).forEach(function (x) { if (!b && (String(x.name || '').toLowerCase() === want || String(x.gameName || '').toLowerCase() === want)) b = x; });
+        var out = b ? { portal: b.portal, desc: b.desc, weather: b.weather, extreme: !!b.extreme, sent: b.sentinels, flora: b.floraW, fauna: b.faunaW, res: b.resources, land: b.landform, tier: b.landTier, disc: b.discSmall || b.disc, galaxy: gi } : false;
+        almPut(k, out); return out;
+      }).catch(function () { return null; }).then(function (x) { clearTimeout(tm); return x; });
+  }
+  function almApply(p, a) {
+    if (!a) return false;
+    p.glyph = a.portal || p.glyph; p.weather = a.weather || p.weather; p.extreme = a.extreme;
+    if (a.flora) p.flora = a.flora; if (a.fauna) p.fauna = a.fauna;
+    if (a.res && a.res.length) p.res = a.res;
+    p.disc = a.disc || null; p.sent = a.sent || null; p.land = a.land || null; p.tier = a.tier || null; p.alm = true;
+    p.almUrl = 'https://nmsalmanac.com/planet/' + encodeURIComponent(String(p.galaxy).toLowerCase().replace(/[\s']+/g, '-')) + '/' + p.glyph + '?ref=nmshub-map';
+    return true;
   }
   var potds = [];
   function potd(el, opt) {
@@ -271,6 +301,7 @@
         el.setAttribute('data-fx', b.fx);
         el.querySelector('.pname b').textContent = p.name; el.querySelector('.pname small').textContent = p.raw + ' · ' + p.weather;
         if (S.opt.onPlanet) S.opt.onPlanet(p, b, w);
+        if (!p.almTried) { p.almTried = true; almFetch(p, H).then(function (a) { if (almApply(p, a) && S.planet === p) { el.querySelector('.pname small').textContent = p.raw + ' · ' + p.weather; if (S.opt.onPlanet) S.opt.onPlanet(p, b, w); } }); }
       }
       var a = el.querySelector('.la'), bb = el.querySelector('.lb'), sc = el.querySelector('.scanbar'), pn = el.querySelector('.pname');
       if (!animate || first || calm() || S.busy) { a.style.backgroundImage = 'url(' + src + ')'; a.style.clipPath = ''; setText(); return p; }

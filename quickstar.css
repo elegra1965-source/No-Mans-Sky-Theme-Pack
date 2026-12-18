@@ -1,0 +1,30 @@
+/* Good Lock QuickStar section (2026-12-18). Scoped to #quickstar so it cannot touch the rest of the page. */
+#quickstar .qs-body{text-align:center;padding:14px 16px 16px}
+#quickstar .qs-body p{padding:0;text-wrap:balance}
+#quickstar .qs-badge{display:flex;flex-direction:column;gap:4px;align-items:center;border:1px solid rgba(240,165,0,.45);background:rgba(240,165,0,.07);border-radius:10px;padding:9px 11px;margin:14px 0 12px}
+#quickstar .qs-badge b{font-family:'Orbitron',monospace;font-size:.62rem;letter-spacing:1.5px;color:var(--gold);white-space:nowrap}
+#quickstar .qs-badge span{text-wrap:balance}
+#quickstar .qs-lead{color:var(--text-dim);margin:0 auto 14px;max-width:34em}
+#quickstar .qs-styles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:560px;margin:0 auto}
+#quickstar figure{margin:0;min-width:0}
+#quickstar figure img{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--border-soft)}
+#quickstar figcaption{margin-top:6px;font-size:.85rem;color:rgba(207,224,240,.6);text-wrap:balance}
+#quickstar .qs-styles figcaption b{display:block;font-family:'Orbitron',monospace;font-size:.58rem;letter-spacing:1.2px;color:var(--cyan);margin-bottom:3px}
+#quickstar .qs-styles figcaption span{font-size:.78rem}
+#quickstar .qs-btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0 4px}
+#quickstar .qs-btn{display:inline-flex;align-items:center;gap:6px;font-family:'Orbitron',monospace;font-size:.62rem;letter-spacing:1px;color:var(--text-dim);text-decoration:none;background:rgba(255,255,255,.04);border:1px solid var(--border-soft);border-radius:8px;padding:10px 14px}
+#quickstar .qs-btn.p{color:var(--cyan);border-color:var(--cyan)}
+#quickstar .qs-note{color:var(--text-dim);margin:12px auto;max-width:34em}
+#quickstar .qs-adv{margin-top:10px;text-align:left}
+#quickstar .qs-adv>summary{cursor:pointer;font-family:'Orbitron',monospace;font-size:.62rem;letter-spacing:1.2px;color:var(--cyan);display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 0}
+#quickstar .qs-adv ol{margin:8px auto 14px;padding-left:1.4em;max-width:34em;color:var(--text-dim)}
+#quickstar .qs-adv li{margin:6px 0}
+#quickstar .qs-figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:480px;margin:0 auto;text-align:center;align-items:start}
+#quickstar .qs-cols{border-collapse:collapse;margin:0 auto;width:100%;max-width:360px}
+#quickstar .qs-cols td,#quickstar .qs-cols th{padding:5px 6px;border-bottom:1px solid var(--border-soft);font-weight:400;text-align:left;vertical-align:middle}
+#quickstar .qs-cols td:first-child{width:36px}
+#quickstar .qs-cols i{display:block;width:28px;height:28px;border-radius:6px;border:1px solid rgba(255,255,255,.55)}
+#quickstar .qs-cols td:last-child{font-family:'Share Tech Mono',monospace;color:var(--gold);text-align:right;letter-spacing:.06em}
+@media(max-width:340px){#quickstar .qs-styles{gap:5px}}
+#quickstar .qs-adv .qs-note,#quickstar .qs-adv>p{text-align:center}
+#quickstar .qs-adv .qs-figs{margin-bottom:14px}

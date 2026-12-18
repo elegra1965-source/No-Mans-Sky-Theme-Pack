@@ -204,3 +204,5 @@ body.calm .wm .face .pc::before{animation:none}
 .wm .wmc .cap b{font-family:var(--wdisp);font-weight:400;font-size:.48rem;letter-spacing:.14em;color:var(--wcy);align-self:center}
 .wm .wmc.pod{grid-column:1/-1}
 @media(min-width:760px){.wm .wmc.pod{grid-column:1/-1;justify-self:center;width:100%;max-width:560px}}
+
+.dg .pdisc{display:block;width:84px;height:84px;margin:0 auto 8px;border-radius:50%;object-fit:cover;border:1px solid rgba(0,229,255,.35)}
