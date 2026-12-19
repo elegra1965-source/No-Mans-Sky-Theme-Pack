@@ -139,6 +139,8 @@ body.calm .wm .face .pc::before{animation:none}
 .wm .face .g.on{opacity:1;filter:brightness(2.2) drop-shadow(0 0 4px #00e5ff) drop-shadow(0 0 8px rgba(0,229,255,.7))}
 .wm .face{background:radial-gradient(circle,rgba(160,240,250,.28) 0,rgba(0,229,255,.1) 38%,transparent 70%)}
 .wm .face .hand,.wm .face .dot,.wm .face .ap{z-index:2}.wm .face .ap{top:68%;text-shadow:0 0 4px #000,0 0 8px #000}
+/* numbers on: lift the AM/PM or 24h readout so it clears the 5, 6 and 7 */
+.wm .face[data-n="1"] .ap{top:58%}
 .wm .scn{position:absolute;inset:0;background-size:cover;background-position:center;overflow:hidden}
 .wm .scn::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,8,12,0) 35%,rgba(4,8,12,.82) 100%)}
 .wm .scn .tag{position:absolute;top:3.5cqw;left:4cqw;z-index:2;font-family:var(--wdisp);font-size:3cqw;letter-spacing:.2em;color:rgba(234,244,255,.8);text-shadow:0 1px 4px #000}
