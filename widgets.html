@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>/* the old *.netlify.app address is retired: one family domain so the Traveller ID cookie reaches every app */if(/\.netlify\.app$/.test(location.hostname))location.replace("https://theme.nomansskyhub.app"+location.pathname+location.search+location.hash);</script>
-<script src="/lang.js?v=20"></script>
+<script src="/lang.js?v=21"></script>
 <script>/* visitor stats: GoatCounter (free, no cookies), same dashboard as the Hub; pages are recorded as host/path */(function(){if(!/(^|\.)nomansskyhub\.app$/.test(location.hostname))return;window.goatcounter={path:function(p){return location.host+p}};var s=document.createElement("script");s.async=true;s.src="https://gc.zgo.at/count.js";s.setAttribute("data-goatcounter","https://nomansskyhub.goatcounter.com/count");document.head.appendChild(s);})();</script>
 <script src="/nms-update.js?v=20261112" defer></script>
 <script src="/nms-events.js?v=20261123" defer></script>
@@ -95,7 +95,10 @@
   .foot{margin-top:12px;display:flex;justify-content:center;gap:14px;flex-wrap:wrap;font-family:Orbitron,monospace;font-size:10px;letter-spacing:1.5px}
   .foot a{color:rgba(0,229,255,.85);text-decoration:none}
   .hint{margin-top:10px;font-size:13px;color:var(--dim)}
-  @media (display-mode:standalone){.hint,.foot .add{display:none}}
+  .addrow{text-align:center;margin-top:6px}
+  .btn.add img{width:20px;height:20px;vertical-align:middle;margin-right:8px}
+  .addhelp[hidden]{display:none}
+  .ios-app .addrow,.ios-app .addhelp{display:none}
   .muted{color:var(--dim);font-size:14px}
   .hazard{color:var(--gold)} .hazard.hot{color:var(--red)} .hazard.cold{color:#7fd4ff}
   h1{font-family:Orbitron,monospace;color:var(--white);font-size:clamp(18px,5vw,26px);letter-spacing:1px;margin:6px 0 4px}
@@ -103,7 +106,7 @@
   .pick{display:block;padding:12px;border-radius:10px;border:1px solid rgba(0,229,255,.22);background:rgba(0,229,255,.04);text-decoration:none;color:var(--text)}
   .pick b{display:block;font-family:Orbitron,monospace;font-size:12px;letter-spacing:1px;color:var(--white)}
   .pick span{font-size:13px;color:var(--dim)}
-  .embed .foot,.embed .hint,.embed .edit,.embed #scan{display:none!important}
+  .embed .foot,.embed .hint,.embed .addrow,.embed .addhelp,.embed .edit,.embed #scan{display:none!important}
   .embed body{padding:10px}
   .sys{font-family:Orbitron,monospace;font-weight:700;color:var(--white);font-size:clamp(19px,6vw,28px);letter-spacing:.06em;margin:10px 0 2px;line-height:1.15}
   .sys .dot{display:inline-block;width:.5em;height:.5em;border-radius:50%;margin-right:.45em;vertical-align:.12em}
@@ -126,6 +129,7 @@
   .pad button:active{background:rgba(0,229,255,.2)}
   .pad img{width:100%;height:auto;filter:drop-shadow(0 0 4px rgba(0,229,255,.4))}
   .pad i{position:absolute;right:3px;bottom:1px;font-style:normal;font-family:Orbitron,monospace;font-size:8px;color:var(--dim)}
+  .pad .wide img{width:28px;height:auto}
   .pad .wide{grid-column:span 4;aspect-ratio:auto;padding:8px;color:var(--cyan);font-family:Orbitron,monospace;font-size:12px;letter-spacing:1px}
   select{width:100%;margin-top:6px;padding:10px 12px;border-radius:8px;border:1px solid rgba(0,229,255,.3);background:#0b121b;color:var(--white);font-family:Rajdhani,sans-serif;font-size:15px}
   [hidden]{display:none!important}
@@ -143,10 +147,20 @@
   var pad = function(n){ return String(n).padStart(2,'0'); };
   var DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
   var MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var DP = null;
+  try { if (navigator.standalone) document.documentElement.classList.add('ios-app'); } catch(e){}
+  window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); DP = e; });
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('#addBtn'); if(!b) return;
+    if (DP){ var d = DP; DP = null; try { d.prompt(); } catch(x){} return; }
+    var h = document.getElementById('addHelp'); if (h) h.hidden = !h.hidden;
+  });
   var foot = function(){
     return '<div class="foot"><a href="widgets.html">All widgets</a><a href="index.html#apply">Theme Pack</a>' +
       '<a href="https://nomansskyhub.app" target="_blank" rel="noopener">NMS Hub</a></div>' +
-      '<p class="hint">Add to your home screen: browser menu → <b>Add to Home screen</b> / <b>Install</b>. It opens straight to this widget.</p>';
+      '<div class="addrow"><button type="button" class="btn add" id="addBtn"><img src="/assets/crystal/ci-install.webp?v=20261112" alt="Add to home screen" width="20" height="20">Add to home screen</button></div>' +
+      '<div class="addhelp" id="addHelp" hidden><p class="hint">Add to your home screen: browser menu → <b>Add to Home screen</b> / <b>Install</b>. It opens straight to this widget.</p>' +
+      '<p class="hint">Opened inside another app? Tap the ⋮ menu, then Open in Chrome, and add it from there.</p></div>';
   };
 
   /* NMS alien text that switches to English and back (~6s alien, ~3s English "· DECODED", glitch on each switch) */
